@@ -1,0 +1,139 @@
+.reader-page {
+  min-height: 100vh;
+  background-color: #1e1e1e;
+  position: relative;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  color: #8a8a8a;
+  font-size: 28px;
+}
+
+.top-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px;
+  background-color: rgba(20, 20, 20, 0.95);
+  z-index: 100;
+}
+
+.menu-back {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50px;
+  color: #fff;
+}
+
+.menu-title {
+  color: #fff;
+  font-size: 28px;
+  flex: 1;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 0 20px;
+}
+
+.menu-btns {
+  display: flex;
+  gap: 20px;
+}
+
+.menu-btn {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+}
+
+.content-area {
+  height: 100vh;
+}
+
+.reader-content {
+  padding: 100px 40px;
+}
+
+.chapter-title {
+  display: block;
+  color: #fff;
+  font-size: 36px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 50px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #333;
+}
+
+.paragraph {
+  display: block;
+  color: #ccc;
+  font-size: 30px;
+  line-height: 2;
+  text-indent: 2em;
+  margin-bottom: 30px;
+}
+
+.chapter-nav {
+  display: flex;
+  gap: 30px;
+  padding: 50px 40px 150px;
+}
+
+.nav-btn {
+  flex: 1;
+  padding: 25px;
+  background-color: #2a2a2a;
+  border-radius: 50px;
+  text-align: center;
+  color: #fff;
+  font-size: 26px;
+}
+
+.nav-btn.disabled {
+  opacity: 0.3;
+}
+
+.bottom-menu {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(20, 20, 20, 0.95);
+  z-index: 100;
+}
+
+.bottom-menu-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 30px;
+  padding-bottom: calc(30px + env(safe-area-inset-bottom));
+}
+
+.bottom-btn {
+  padding: 15px 40px;
+  color: #fff;
+  font-size: 26px;
+}
+
+.catalog-btn {
+  padding: 15px 40px;
+  background-color: #ff6b35;
+  border-radius: 30px;
+}
