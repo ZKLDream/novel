@@ -4,7 +4,8 @@ export default defineAppConfig({
     'pages/bookshelf/bookshelf',
     'pages/mine/mine',
     'pages/detail/detail',
-    'pages/reader/reader'
+    'pages/reader/reader',
+    'pages/apple-style/index'
   ],
   window: {
     backgroundTextStyle: 'light',

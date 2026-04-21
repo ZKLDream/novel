@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { View, Text, Input, ScrollView, Image, Swiper, SwiperItem, Navigator } from '@tarojs/components'
+import { View, Text, Input, ScrollView, Image, Swiper, SwiperItem } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import './index.scss'
 import * as api from '../../utils/api'
@@ -11,6 +11,7 @@ export default function Index() {
   const [searchResults, setSearchResults] = useState([])
   const [showSearch, setShowSearch] = useState(false)
   const [loading, setLoading] = useState(true)
+  const [useAppleStyle, setUseAppleStyle] = useState(true)
 
   useEffect(() => {
     loadData()
@@ -53,13 +54,18 @@ export default function Index() {
     })
   }
 
-  const NovelCard = ({ novel, index }) => (
+  const toggleStyle = () => {
+    setUseAppleStyle(!useAppleStyle)
+  }
+
+  // Apple 风格卡片
+  const AppleNovelCard = ({ novel }) => (
     <View className='novel-card' onClick={() => goToDetail(novel.id)}>
       <Image className='novel-cover' src={novel.cover} mode='aspectFill' />
       <View className='novel-info'>
-        <View className='novel-title'>{novel.title}</View>
-        <View className='novel-author'>{novel.author}</View>
-        <View className='novel-desc'>{novel.description.slice(0, 30)}...</View>
+        <Text className='novel-title'>{novel.title}</Text>
+        <Text className='novel-author'>{novel.author}</Text>
+        <Text className='novel-desc'>{novel.description.slice(0, 30)}...</Text>
         <View className='novel-meta'>
           <Text className='novel-category'>{novel.category}</Text>
           <Text className='novel-words'>{novel.wordCount}</Text>
@@ -68,12 +74,22 @@ export default function Index() {
     </View>
   )
 
-  const RankItem = ({ novel, index }) => (
+  // Apple 风格推荐项
+  const AppleRecommendItem = ({ novel }) => (
+    <View className='recommend-item' onClick={() => goToDetail(novel.id)}>
+      <Image className='recommend-cover' src={novel.cover} mode='aspectFill' />
+      <Text className='recommend-title'>{novel.title}</Text>
+      <Text className='recommend-author'>{novel.author}</Text>
+    </View>
+  )
+
+  // Apple 风格排行项
+  const AppleRankItem = ({ novel, index }) => (
     <View className='rank-item' onClick={() => goToDetail(novel.id)}>
       <View className={`rank-number rank-${index < 3 ? 'top' : 'normal'}`}>{index + 1}</View>
       <Image className='rank-cover' src={novel.cover} mode='aspectFill' />
       <View className='rank-info'>
-        <View className='rank-title'>{novel.title}</View>
+        <Text className='rank-title'>{novel.title}</Text>
         <View className='rank-meta'>
           <Text className='rank-author'>{novel.author}</Text>
           <Text className='rank-rating'>{novel.rating}分</Text>
@@ -82,8 +98,54 @@ export default function Index() {
     </View>
   )
 
+  // 原始风格卡片
+  const OriginalNovelCard = ({ novel }) => (
+    <View className='original-novel-card' onClick={() => goToDetail(novel.id)}>
+      <Image className='original-novel-cover' src={novel.cover} mode='aspectFill' />
+      <View className='original-novel-info'>
+        <View className='original-novel-title'>{novel.title}</View>
+        <View className='original-novel-author'>{novel.author}</View>
+        <View className='original-novel-desc'>{novel.description.slice(0, 30)}...</View>
+        <View className='original-novel-meta'>
+          <Text className='original-novel-category'>{novel.category}</Text>
+          <Text className='original-novel-words'>{novel.wordCount}</Text>
+        </View>
+      </View>
+    </View>
+  )
+
+  // 原始风格推荐项
+  const OriginalRecommendItem = ({ novel }) => (
+    <View className='original-recommend-item' onClick={() => goToDetail(novel.id)}>
+      <Image className='original-recommend-cover' src={novel.cover} mode='aspectFill' />
+      <View className='original-recommend-title'>{novel.title}</View>
+    </View>
+  )
+
+  // 原始风格排行项
+  const OriginalRankItem = ({ novel, index }) => (
+    <View className='original-rank-item' onClick={() => goToDetail(novel.id)}>
+      <View className={`original-rank-number original-rank-${index < 3 ? 'top' : 'normal'}`}>{index + 1}</View>
+      <Image className='original-rank-cover' src={novel.cover} mode='aspectFill' />
+      <View className='original-rank-info'>
+        <View className='original-rank-title'>{novel.title}</View>
+        <View className='original-rank-meta'>
+          <Text className='original-rank-author'>{novel.author}</Text>
+          <Text className='original-rank-rating'>{novel.rating}分</Text>
+        </View>
+      </View>
+    </View>
+  )
+
   return (
-    <View className='index-page'>
+    <View className={useAppleStyle ? 'apple-index-page' : 'original-index-page'}>
+      {/* 切换按钮 */}
+      <View className='style-toggle' onClick={toggleStyle}>
+        <Text className='style-toggle-text'>
+          {useAppleStyle ? '🎨 切换到经典风格' : '🍎 切换到 Apple 风格'}
+        </Text>
+      </View>
+
       {/* 搜索栏 */}
       <View className='search-bar'>
         <View className='search-box'>
@@ -105,7 +167,9 @@ export default function Index() {
           <ScrollView scrollY className='search-list'>
             {searchResults.length > 0 ? (
               searchResults.map((novel) => (
-                <NovelCard key={novel.id} novel={novel} />
+                useAppleStyle
+                  ? <AppleNovelCard key={novel.id} novel={novel} />
+                  : <OriginalNovelCard key={novel.id} novel={novel} />
               ))
             ) : (
               <View className='no-results'>
@@ -149,10 +213,9 @@ export default function Index() {
             </View>
             <View className='recommend-grid'>
               {recommendList.map((novel, index) => (
-                <View key={novel.id} className='recommend-item' onClick={() => goToDetail(novel.id)}>
-                  <Image className='recommend-cover' src={novel.cover} mode='aspectFill' />
-                  <View className='recommend-title'>{novel.title}</View>
-                </View>
+                useAppleStyle
+                  ? <AppleRecommendItem key={novel.id} novel={novel} />
+                  : <OriginalRecommendItem key={novel.id} novel={novel} />
               ))}
             </View>
           </View>
@@ -165,7 +228,9 @@ export default function Index() {
             </View>
             <View className='rank-list'>
               {rankList.slice(0, 6).map((novel, index) => (
-                <RankItem key={novel.id} novel={novel} index={index} />
+                useAppleStyle
+                  ? <AppleRankItem key={novel.id} novel={novel} index={index} />
+                  : <OriginalRankItem key={novel.id} novel={novel} index={index} />
               ))}
             </View>
           </View>
@@ -177,8 +242,10 @@ export default function Index() {
             </View>
             <View className='novel-list'>
               {rankList.slice(4).map((novel) => (
-              <NovelCard key={novel.id} novel={novel} />
-            ))}
+                useAppleStyle
+                  ? <AppleNovelCard key={novel.id} novel={novel} />
+                  : <OriginalNovelCard key={novel.id} novel={novel} />
+              ))}
             </View>
           </View>
         </ScrollView>
